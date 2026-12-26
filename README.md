@@ -6,6 +6,8 @@
 
 **[Watch it with sound](https://megadjou.github.io/without-asking/launch.mp4)** (31 seconds). Robin is made up. Open the app and it will be you.
 
+**[Website](https://megadjou.github.io/without-asking/)**. It notices a few things about you too.
+
 Without Asking is a Mac app with no permissions. No prompt, no green dot, no orange dot. It shows you, live, what any app you download can see about you:
 
 - your name, and your Mac's serial number

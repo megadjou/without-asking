@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Without Asking: see what any Mac app can see</title>
+<meta name="description" content="A Mac app that asks for no permissions, then shows you what any app you download can see about you. Free and open source.">
+<meta property="og:title" content="Without Asking">
+<meta property="og:description" content="A Mac app that asks for no permissions, then shows you what any app you download can see about you.">
+<meta property="og:image" content="https://megadjou.github.io/without-asking/card.png">
+<meta property="og:url" content="https://megadjou.github.io/without-asking/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff9e0a'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%231a0d00'/%3E%3C/svg%3E">
+<style>
+:root{--dot:#ff9e0a;--ink:#1a0d00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dot);color:var(--ink);font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.first{background:var(--ink);color:var(--dot)}
+.first .wrap{min-height:92svh;padding-top:26px;padding-bottom:44px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;gap:20px;font-weight:600}
+.say{flex:1;display:grid;grid-template-columns:minmax(120px,230px) 1fr;gap:clamp(24px,6vw,72px);align-items:center}
+.eye{width:100%;height:auto;display:block;overflow:visible}
+#ball{transform-origin:100px 100px;transition:transform .09s}
+#pupil{transition:transform .12s ease-out}
+h1{font-size:clamp(2.1rem,6.2vw,4.1rem);line-height:1.08;letter-spacing:-.025em;margin:0;min-height:3.3em;display:flex;align-items:center;text-wrap:balance}
+.under{margin:0 0 24px;max-width:34em;font-size:clamp(1.05rem,2.2vw,1.3rem)}
+.go{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.btn{display:inline-block;background:var(--dot);color:var(--ink);font-weight:700;text-decoration:none;padding:14px 22px}
+.btn:hover{background:#ffb445}
+section{padding:64px 0 0}
+h2{font-size:clamp(1.6rem,3.8vw,2.4rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+video,img{display:block;width:100%;height:auto}
+video{background:var(--ink)}
+.note{font-size:.92rem;margin:12px 0 0}
+dl{margin:0;border-top:2px solid var(--ink)}
+dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 28px;padding:13px 0;border-bottom:1px solid rgba(26,13,0,.3)}
+dt{font-weight:700}dd{margin:0}
+p,ol,ul{max-width:40em}ol,ul{padding-left:1.3em}li{margin:.35em 0}
+pre{background:var(--ink);color:var(--dot);padding:18px 20px;overflow-x:auto;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0;max-width:44em}
+img{border:2px solid var(--ink)}
+footer{margin-top:72px;border-top:2px solid var(--ink);padding:22px 0 44px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
+@media(max-width:640px){.say{grid-template-columns:1fr;align-content:center;gap:28px}.eye{width:130px}dl div{grid-template-columns:1fr}h1{min-height:3.4em;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){#ball,#pupil{transition:none}}
+</style>
+</head>
+<body>
+<header class="first"><div class="wrap">
+  <div class="top"><span>Without Asking</span><a href="https://github.com/megadjou/without-asking">GitHub</a></div>
+  <div class="say">
+    <svg class="eye" viewBox="0 0 200 200" aria-hidden="true"><g id="ball"><circle cx="100" cy="100" r="98" fill="#ff9e0a"/><circle id="pupil" cx="100" cy="100" r="42" fill="#1a0d00"/></g></svg>
+    <h1 id="line" aria-live="polite">Hello.</h1>
+  </div>
+  <p class="under">This is only a web page. Without Asking is a Mac app with no permissions, and it shows you how much more any app you download can see.</p>
+  <div class="go"><a class="btn" href="https://github.com/megadjou/without-asking/releases/latest/download/Without-Asking.zip">Download for Mac</a><span id="fits">Free and open source. macOS 13 or later.</span></div>
+</div></header>
+<main class="wrap">
+<section>
+  <h2>Watch it meet Robin</h2>
+  <video controls playsinline preload="none" poster="poster.jpg" width="1920" height="1080" aria-label="Launch video, 31 seconds, with sound"><source src="launch.mp4" type="video/mp4"></video>
+  <p class="note">31 seconds, best with sound. Robin is made up. The app is real.</p>
+</section>
+<section>
+  <h2>What any app you download can see</h2>
+  <dl>
+    <div><dt>Who you are</dt><dd>Your full name, and your Mac's name and serial number</dd></div>
+    <div><dt>What you're doing</dt><dd>The app you're in, every app you have open, and where all your windows are</dd></div>
+    <div><dt>How you type</dt><dd>How many keys you've pressed since you logged in, but not which ones. On many newer MacBooks, it can also feel the keyboard shake</dd></div>
+    <div><dt>When you leave</dt><dd>How long since you last touched your Mac, and how far the lid is open</dd></div>
+    <div><dt>When you're in a call</dt><dd>That the microphone or camera is on, and which app is using the microphone</dd></div>
+    <div><dt>What it could open</dt><dd>Hidden files in your home folder, such as your Terminal history and SSH keys</dd></div>
+  </dl>
+  <p>Without permission, an app can't see your screen, hear you, know which keys you press, or open your Documents, Desktop and Downloads. Apps from the Mac App Store see less than this list.</p>
+</section>
+<section>
+  <h2>It's a window, and an eye in your menu bar</h2>
+  <img src="window.png" width="1960" height="1520" loading="lazy" alt="The app window: You're back. You were gone 4 minutes. Below it, a live map of windows, a trace of the motion sensor and a list of facts.">
+</section>
+<section>
+  <h2>Opening it the first time</h2>
+  <p>macOS will block it, because Apple hasn't checked this app. That costs money, and this is a free project.</p>
+  <ol><li>Unzip it and double-click the app. Close the warning.</li><li>Go to System Settings, Privacy &amp; Security, scroll down and press <strong>Open Anyway</strong>. The button stays for about an hour.</li></ol>
+  <p>Prefer not to trust a stranger's download? Good habit. Build it yourself with Apple's free Command Line Tools:</p>
+  <pre>git clone https://github.com/megadjou/without-asking
+cd without-asking
+./build.sh
+open "build/Without Asking.app"</pre>
+</section>
+<section>
+  <h2>Can you trust it?</h2>
+  <ul><li>It has no network code. Report a problem opens a form in your browser, and you decide whether to send it.</li><li>It never opens a private file. It asks macOS if it could, and stops there.</li><li>It saves nothing, unless you press Save a picture. That picture has counts only.</li><li>All the source is on GitHub, with tests for these promises.</li></ul>
+  <p>This page is the same. What it notices about you stays in your browser. It's hosted by GitHub, which can see visits like any web host.</p>
+</section>
+</main>
+<footer><div class="wrap"><a href="https://github.com/megadjou/without-asking">Source on GitHub</a><a href="https://github.com/megadjou/without-asking/issues/new">Report a problem</a><span>MIT licence</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),line=$('line'),ball=$('ball'),pupil=$('pupil');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const blink=()=>{if(calm)return;ball.style.transform='scaleY(.05)';setTimeout(()=>ball.style.transform='',130)};
+const say=t=>{line.textContent=t;blink()};
+const ua=navigator.userAgent,phone=/iPhone|iPad|Android/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);
+const what=/iPhone/.test(ua)?'an iPhone':/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'an iPad':/Android/.test(ua)?'an Android device':/Mac/.test(ua)?'a Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'';
+if(what&&what!=='a Mac')$('fits').textContent=`You're on ${what}, so you'll need a Mac for this one.`;
+const now=()=>new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+const place=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return z.includes('/')&&!z.startsWith('Etc')?z.split('/').pop().replace(/_/g,' '):''}catch{return''}})();
+const script=[`Hello. It's ${now()} where you are.`,what&&`You're on ${what}.`,place&&`Your clock is set to ${place} time.`,phone?'':'Switch to another tab. I\'ll know.'].filter(Boolean);
+let step=0,touched=false;
+const next=()=>{if(touched||step>=script.length)return;say(script[step++]);setTimeout(next,3000)};
+setTimeout(next,900);
+const span=s=>s<60?`${s} second${s===1?'':'s'}`:`${Math.floor(s/60)} minute${s<120?'':'s'}`;
+let left=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)left=Date.now();else if(left){touched=true;say(`You're back. You were gone ${span(Math.max(1,Math.round((Date.now()-left)/1000)))}.`)}});
+document.addEventListener('copy',()=>{touched=true;say('You just copied something.')});
+let w=innerWidth,rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!phone&&Math.abs(innerWidth-w)>20){touched=true;say('You just resized the window.')}w=innerWidth},500)});
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=ball.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,d=Math.hypot(x,y)||1,k=Math.min(1,d/260)*46;pupil.style.transform=`translate(${x/d*k}px,${y/d*k}px)`},{passive:true});
+</script>
+</body>
+</html>
