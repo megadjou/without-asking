@@ -11,6 +11,8 @@ ok() { if [ "$2" = 0 ]; then echo "ok    $1"; else echo "FAIL  $1"; bad=1; fi; }
 ! codesign -d --entitlements - "$app" 2>/dev/null | grep -q '<key>'; ok "no special rights in the signature" $?
 ! grep -nE 'requestAccess|requestAuthorization|CGRequest|IOHIDRequestAccess|AXIsProcessTrustedWithOptions' Sources/*.swift; ok "never triggers a permission prompt" $?
 
+! grep -nE 'fullName[^.]|serial[^ .]|computerName|installedApps[^.]|openApps[^.]' Sources/Report.swift; ok "a problem report holds no names, apps or serial number" $?
+
 r=$(mktemp); open -n -W "$app" --args --report "$r"
 grep -q '^permissions this app has:$' "$r"; ok "runs with no permissions" $?
 [ "$(grep -c '^yes' "$r")" -ge 8 ]; ok "still reads at least 8 of 12 things" $?

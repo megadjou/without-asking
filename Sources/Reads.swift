@@ -8,7 +8,7 @@ import AVFoundation
 import IOKit
 import IOKit.hid
 
-struct WindowBox: Identifiable { let id: Int; let app: String; let frame: CGRect }
+struct WindowBox: Identifiable, Equatable { let id: Int; let app: String; let frame: CGRect }
 
 enum Reads {
     // MARK: You
@@ -36,7 +36,6 @@ enum Reads {
         NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular && $0.processIdentifier != getpid() }
             .compactMap(\.localizedName).sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
     }
-    static var runningPrograms: Int { NSWorkspace.shared.runningApplications.count }
     /// Windows on screen, front to back. Titles are not readable without permission.
     static var windows: [WindowBox] {
         let raw = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []

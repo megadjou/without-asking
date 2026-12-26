@@ -18,9 +18,16 @@ Without Asking is a Mac app with no permissions. No prompt, no green dot, no ora
 
 Each line has a **Why** button that says why it's open and what you can do about it.
 
-## Try it
+## Get it
 
-You need a Mac with macOS 13 or later and Apple's free Command Line Tools (`xcode-select --install`).
+**[Download Without Asking](https://github.com/megadjou/without-asking/releases/latest/download/Without-Asking.zip)** for macOS 13 or later, Apple chip or Intel.
+
+macOS will block it the first time, because I haven't paid for an Apple developer account and Apple hasn't checked this app. To open it:
+
+1. Unzip it and double-click the app. Close the warning.
+2. Go to System Settings, Privacy & Security, scroll down and press **Open Anyway**. The button stays there for about an hour after step 1. macOS may ask for your password.
+
+Prefer not to trust a stranger's download? Good habit. Build it yourself in a minute, with Apple's free Command Line Tools (`xcode-select --install`):
 
 ```sh
 git clone https://github.com/megadjou/without-asking
@@ -29,18 +36,20 @@ cd without-asking
 open "build/Without Asking.app"
 ```
 
-Then tick **Stay on top** and go back to what you were doing.
+Then go back to what you were doing. Tick **Stay on top** to keep the window in view, or close it: an orange eye stays in your menu bar. Click it to see what the app just noticed.
+
+<img src="docs/menu-bar.png" width="330" alt="The menu bar view: You're back. You were gone 4 minutes. Below it, the last few things the app noticed.">
 
 ## Can I trust it?
 
 It's a fair question for this app in particular.
 
-- It has no network code. It can't send anything anywhere.
+- It has no network code. **Report a problem** opens a form in your browser, and you decide whether to send it.
 - It saves nothing, unless you press **Save a picture**. That picture has counts only: no names, apps or files.
 - It never opens a private file. It asks macOS "could I read this?" and stops there.
 - It never reads what you copied, only that you copied something.
 
-`./test/test.sh` checks these against the app you built. The source is five short files.
+`./test/test.sh` checks these against the app you built. The source is seven short files.
 
 ## What it can't see
 
@@ -52,13 +61,9 @@ Being fair to Apple: without permission, an app can't see your screen, hear you,
 |---|---|---|
 | MacBook Pro, M3 Pro | 26.2 | 12 of 12 |
 
-Have a different Mac? Run this and [open an issue](https://github.com/megadjou/without-asking/issues) with the result. It says yes or no for each item, plus your Mac model and macOS version. Nothing personal.
+## Something wrong, or a different Mac?
 
-```sh
-"build/Without Asking.app/Contents/MacOS/WithoutAsking" --report
-```
-
-Run it from Terminal and it borrows Terminal's permissions, so that line may not be empty.
+Press **Report a problem** in the app, or [open an issue](https://github.com/megadjou/without-asking/issues/new). The button fills the form in with your Mac model, your macOS version and a yes or no for each reading. Nothing personal. Reports from other Macs are useful even when everything works.
 
 ## Thanks
 

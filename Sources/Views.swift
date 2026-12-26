@@ -116,6 +116,8 @@ struct Board: View {
                 if let saved { Text(saved).font(.system(size: 12)) }
                 Toggle("Hide private details", isOn: $w.hide)
                 Toggle("Stay on top", isOn: $onTop)
+                Button { Report.fillForm() } label: { Text("Report a problem").underline() }.buttonStyle(.plain)
+                    .help("Opens a form on GitHub in your browser. It includes your Mac model, macOS version and which readings work. You send it, not the app.")
                 Button("Save a picture") { saved = Share.save(w) }.buttonStyle(Plain())
             }.toggleStyle(Tick()).font(.system(size: 13)).padding(.horizontal, 28).padding(.vertical, 12)
         }
@@ -130,7 +132,7 @@ struct Board: View {
         let all = w.screens.dropFirst().reduce(f) { $0.union($1) }
         return min(460, max(200, 174 * all.width / all.height + 4))
     }
-    private func level() { NSApp?.windows.forEach { $0.level = onTop ? .floating : .normal } }
+    private func level() { NSApp?.windows.filter { $0.styleMask.contains(.titled) }.forEach { $0.level = onTop ? .floating : .normal } }
 }
 
 struct ScreenMap: View {

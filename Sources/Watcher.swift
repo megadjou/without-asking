@@ -15,7 +15,6 @@ final class Watcher: ObservableObject {
     @Published var languages: [String] = []
     @Published var keyboards: [String] = []
     @Published var openApps: [String] = []
-    @Published var programs = 0
     @Published var windows: [WindowBox] = []
     @Published var front = ""
     @Published var copies = 0
@@ -37,6 +36,7 @@ final class Watcher: ObservableObject {
     @Published var moments: [Moment] = []
     @Published var hide = false
     var screens: [CGRect] = []
+    var drawing = true   // false while the window is closed or covered
     let demo: Bool
     private var burst = 0, lastKeyAt = Date.distantPast, wasAway = 0.0, steadyLid: Int?, movingLid = 0, timers: [Timer] = []
 
@@ -69,7 +69,7 @@ final class Watcher: ObservableObject {
             }
         }
         add(0.05) { [weak self] in
-            guard let self, NSApp.occlusionState.contains(.visible) else { return }
+            guard let self, self.drawing else { return }
             self.pulse.trace = Motion.shared.trace
         }
         add(0.25) { [weak self] in self?.quick() }
@@ -80,43 +80,50 @@ final class Watcher: ObservableObject {
         RunLoop.main.add(t, forMode: .common); timers.append(t)
     }
 
+    /// Redraw only when something really changed.
+    private func set<T: Equatable>(_ path: ReferenceWritableKeyPath<Watcher, T>, _ v: T) { if self[keyPath: path] != v { self[keyPath: path] = v } }
+
     private func quick() {
         let k = Reads.count(.keyDown), fresh = k - keys
         if fresh > 0 { burst += fresh; lastKeyAt = Date() }
-        if hasMotion != Motion.shared.hasMotion { hasMotion = Motion.shared.hasMotion }
-        keys = k; clicks = Reads.count(.leftMouseDown)
+        set(\.hasMotion, Motion.shared.hasMotion)
+        set(\.keys, k); set(\.clicks, Reads.count(.leftMouseDown))
         if burst > 0, Date().timeIntervalSince(lastKeyAt) > 1.2 {
             if burst >= 4 { say("You just pressed \(burst) keys.") }
             burst = 0
         }
-        idle = Reads.secondsSinceTouched
-        if idle > wasAway { wasAway = idle } else {
+        let away = Reads.secondsSinceTouched
+        set(\.idle, away < 5 ? 0 : away.rounded(.down))
+        if away > wasAway { wasAway = away } else {
             if wasAway >= 30 { say("You're back. You were gone \(Self.span(wasAway)).") }
-            wasAway = idle
+            wasAway = away
         }
         let c = Reads.copies
         if c > copies { say("You just copied something.") }
-        copies = c
-        windows = Reads.windows; screens = Self.screenFrames
+        set(\.copies, c)
+        if drawing { screens = Self.screenFrames; set(\.windows, Reads.windows) }
         if let l = Motion.shared.lidAngle {
             if let s = steadyLid, abs(l - s) >= 4 {
                 movingLid = l == lid ? movingLid + 1 : 0
                 if movingLid >= 2 { say("You just moved the lid to \(l)°."); steadyLid = l; movingLid = 0 }
             }
-            lid = l
+            set(\.lid, l)
         }
     }
     private func slow() {
-        openApps = Reads.openApps; programs = Reads.runningPrograms; sound = Reads.soundDevices
-        installed = Reads.installedApps; traces = Reads.appTraces; places = Reads.readablePlaces
-        permissions = Reads.permissions; readers = Motion.readers
+        set(\.openApps, Reads.openApps)
+        permissions = Reads.permissions
+        if drawing {   // the long list is only on show in the window
+            set(\.sound, Reads.soundDevices); set(\.installed, Reads.installedApps); set(\.traces, Reads.appTraces)
+            places = Reads.readablePlaces; set(\.readers, Motion.readers)
+        }
         let mics = Array(Set(Reads.microphoneUsers)).sorted()
         for m in mics where !micUsers.contains(m) { say("\(m) is using your microphone.", hidden: "An app is using your microphone.") }
         for m in micUsers where !mics.contains(m) { say("\(m) stopped using your microphone.", hidden: "An app stopped using your microphone.") }
-        micUsers = mics
+        set(\.micUsers, mics)
         let cam = Reads.cameraOn
         if cam != cameraOn { say(cam ? "Your camera just turned on." : "Your camera just turned off.") }
-        cameraOn = cam
+        set(\.cameraOn, cam)
     }
 
     /// Screens in the same top-left coordinates the window list uses.
@@ -135,7 +142,7 @@ final class Watcher: ObservableObject {
     private func fillDemo() {
         name = "Robin Vale"; computerName = "Robin's MacBook Pro"; serial = "DEMO000000"; model = "Mac15,6"
         languages = ["English", "Portuguese"]; keyboards = ["U.S.", "Portuguese"]
-        openApps = ["Calendar", "Finder", "Mail", "Music", "Notes", "Preview", "Safari", "Terminal"]; programs = 164
+        openApps = ["Calendar", "Finder", "Mail", "Music", "Notes", "Preview", "Safari", "Terminal"]
         front = "Notes"; copies = 212; keys = 48_212; clicks = 9_640; idle = 1
         sound = ["MacBook Pro Speakers", "MacBook Pro Microphone", "Robin's AirPods"]
         installed = ["Chess", "GarageBand", "Keynote", "Pages", "Safari"]; traces = 88; started = Date().addingTimeInterval(-6 * 86400 - 900)
