@@ -2,9 +2,9 @@
 
 **Your Mac didn't tell this app anything. It looked.**
 
-[![An orange eye opens. "Hello, Robin. I didn't ask for any permissions. You have 8 apps open. You were just in Notes." Then a live window: "You just switched to Safari", a map of open windows, and "You're back. You were gone 4 minutes."](docs/demo.gif)](docs/launch.mp4)
+[![An orange eye opens. "Hello, Robin. I didn't ask for any permissions. You have 8 apps open. You were just in Notes." Then a live window: "You just switched to Safari", a map of open windows, and "You're back. You were gone 4 minutes."](docs/demo.gif)](https://megadjou.github.io/without-asking/launch.mp4)
 
-**[Watch it with sound](docs/launch.mp4)** (31 seconds). Robin is made up. Open the app and it will be you.
+**[Watch it with sound](https://megadjou.github.io/without-asking/launch.mp4)** (31 seconds). Robin is made up. Open the app and it will be you.
 
 Without Asking is a Mac app with no permissions. No prompt, no green dot, no orange dot. It shows you, live, what any app you download can see about you:
 
