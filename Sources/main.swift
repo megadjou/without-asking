@@ -32,7 +32,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @MainActor func pictures(_ dir: String, _ view: NSView) {
         if let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
             view.cacheDisplay(in: view.bounds, to: rep)
-            try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: dir + "/window.png"))
+            try? (rep.converting(to: .sRGB, renderingIntent: .default) ?? rep).representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: dir + "/window.png"))
         }
         let r = ImageRenderer(content: Glance(w: watcher) {}); r.scale = 2
         if let cg = r.cgImage { try? NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: dir + "/menu-bar.png")) }

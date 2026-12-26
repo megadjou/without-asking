@@ -19,6 +19,18 @@ struct Root: View {
 }
 
 // MARK: Opening
+struct IntroLines: View {
+    let lines: [String]
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            ForEach(Array(lines.enumerated()), id: \.offset) { i, l in
+                Text(l).font(.system(size: 34, weight: .bold)).opacity(i == lines.count - 1 ? 1 : 0.62)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
 struct Intro: View {
     @ObservedObject var w: Watcher
     let done: () -> Void
@@ -27,10 +39,7 @@ struct Intro: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Spacer()
-            ForEach(Array(lines.enumerated()), id: \.offset) { i, l in
-                Text(l).font(.system(size: 34, weight: .bold)).opacity(i == lines.count - 1 ? 1 : 0.62)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+            IntroLines(lines: lines)
             Spacer()
             Button(finished ? "Show me everything" : "Skip to everything", action: done).buttonStyle(Plain())
                 .keyboardShortcut(.defaultAction)

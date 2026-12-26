@@ -2,9 +2,9 @@
 
 **Your Mac didn't tell this app anything. It looked.**
 
-![The app window: "You're back. You were gone 4 minutes." Below it, a live map of open windows, a live trace of the motion sensor, and a list of facts about the user.](docs/window.png)
+[![An orange eye opens. "Hello, Robin. I didn't ask for any permissions. You have 8 apps open. You were just in Notes." Then a live window: "You just switched to Safari", a map of open windows, and "You're back. You were gone 4 minutes."](docs/demo.gif)](docs/launch.mp4)
 
-*The person in this picture is made up. Open the app and it will be you.*
+**[Watch it with sound](docs/launch.mp4)** (31 seconds). Robin is made up. Open the app and it will be you.
 
 Without Asking is a Mac app with no permissions. No prompt, no green dot, no orange dot. It shows you, live, what any app you download can see about you:
 
@@ -15,6 +15,8 @@ Without Asking is a Mac app with no permissions. No prompt, no green dot, no ora
 - when you're in a call, and which app is using the microphone
 - the shaking of your keyboard as you type, and how far your lid is open
 - which private files it could open, like your Terminal history and SSH keys folder
+
+![The app window with a list of facts about Robin, a live map of windows and a trace of the motion sensor](docs/window.png)
 
 Each line has a **Why** button that says why it's open and what you can do about it.
 
