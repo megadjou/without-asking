@@ -116,7 +116,7 @@ let left=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)left=Date.now();else if(left){touched=true;say(`You're back. You were gone ${span(Math.max(1,Math.round((Date.now()-left)/1000)))}.`)}});
 document.addEventListener('copy',()=>{touched=true;say('You just copied something.')});
 let w=innerWidth,rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!phone&&Math.abs(innerWidth-w)>20){touched=true;say('You just resized the window.')}w=innerWidth},500)});
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=ball.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,d=Math.hypot(x,y)||1,k=Math.min(1,d/260)*46;pupil.style.transform=`translate(${x/d*k}px,${y/d*k}px)`},{passive:true});
+addEventListener('pointermove',e=>{if(phone||e.pointerType!=='mouse')return;const b=ball.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,d=Math.hypot(x,y)||1,k=Math.min(1,d/260)*46;pupil.style.transform=`translate(${x/d*k}px,${y/d*k}px)`},{passive:true});
 </script>
 </body>
 </html>
