@@ -8,7 +8,7 @@
 
 **[Website](https://megadjou.github.io/without-asking/)**. It notices a few things about you too.
 
-Without Asking is a Mac app with no permissions. No prompt, no green dot, no orange dot. It shows you, live, what any app you download can see about you:
+Without Asking is a Mac app with no permissions. No prompt, no green dot, no orange dot. It shows you, live, 45 things any app you download can see about you. A few of them:
 
 - your name, and your Mac's serial number
 - which app you're in, and where all your windows are
@@ -17,8 +17,14 @@ Without Asking is a Mac app with no permissions. No prompt, no green dot, no ora
 - when you're in a call, and which app is using the microphone
 - the shaking of your keyboard as you type, and how far your lid is open
 - which private files it could open, like your Terminal history and SSH keys folder
+- every program that's running, and the full command that started each of your own
+- which servers your other apps are talking to right now, and which ports are open
+- your local network address, your router, and whether a VPN looks on
+- four IDs that point to your Mac, three of them permanent
 
 ![The app window with a list of facts about Robin, a live map of windows and a trace of the motion sensor](docs/window.png)
+
+![Three sections of the list: your apps and files, your network, and IDs that point to this Mac](docs/list.png)
 
 Each line has a **Why** button that says why it's open and what you can do about it.
 
@@ -51,9 +57,10 @@ It's a fair question for this app in particular.
 - It has no network code. **Report a problem** opens a form in your browser, and you decide whether to send it.
 - It saves nothing, unless you press **Save a picture**. That picture has counts only: no names, apps or files.
 - It never opens a private file. It asks macOS "could I read this?" and stops there.
+- It counts the commands behind your programs and keeps none of them, because commands can hold passwords.
 - It never reads what you copied, only that you copied something.
 
-`./test/test.sh` checks these against the app you built. The source is seven short files.
+`./test/test.sh` checks these against the app you built. The source is eight short files.
 
 ## What it can't see
 
@@ -63,7 +70,7 @@ Being fair to Apple: without permission, an app can't see your screen, hear you,
 
 | Mac | macOS | Works |
 |---|---|---|
-| MacBook Pro, M3 Pro | 26.2 | 12 of 12 |
+| MacBook Pro, M3 Pro | 26.2 | 26 of 26 |
 
 ## Something wrong, or a different Mac?
 

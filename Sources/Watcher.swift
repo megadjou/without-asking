@@ -35,6 +35,8 @@ final class Watcher: ObservableObject {
     @Published var permissions: [(name: String, granted: Bool)] = []
     @Published var moments: [Moment] = []
     @Published var hide = false
+    @Published var more = More()
+    private var reading = false, readAt = Date.distantPast
     var screens: [CGRect] = []
     var drawing = true   // false while the window is closed or covered
     let demo: Bool
@@ -113,6 +115,7 @@ final class Watcher: ObservableObject {
     private func slow() {
         set(\.openApps, Reads.openApps)
         permissions = Reads.permissions
+        if drawing { deep() }
         if drawing {   // the long list is only on show in the window
             set(\.sound, Reads.soundDevices); set(\.installed, Reads.installedApps); set(\.traces, Reads.appTraces)
             places = Reads.readablePlaces; set(\.readers, Motion.readers)
@@ -124,6 +127,17 @@ final class Watcher: ObservableObject {
         let cam = Reads.cameraOn
         if cam != cameraOn { say(cam ? "Your camera just turned on." : "Your camera just turned off.") }
         set(\.cameraOn, cam)
+    }
+
+    /// The slower readings, every 15 seconds and away from the main thread.
+    private func deep() {
+        guard !reading, Date().timeIntervalSince(readAt) > 15 else { return }
+        reading = true
+        let shown = NSScreen.screens.map { "\($0.localizedName), \(Int($0.frame.width)) by \(Int($0.frame.height))" }
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            var m = More.read(); m.screens = shown
+            DispatchQueue.main.async { guard let self else { return }; self.set(\.more, m); self.reading = false; self.readAt = Date() }
+        }
     }
 
     /// Screens in the same top-left coordinates the window list uses.
@@ -140,6 +154,7 @@ final class Watcher: ObservableObject {
 
     /// Invented data, for the pictures in the README. Nothing here is read from the Mac.
     private func fillDemo() {
+        more = More.demo
         name = "Robin Vale"; computerName = "Robin's MacBook Pro"; serial = "DEMO000000"; model = "Mac15,6"
         languages = ["English", "Portuguese"]; keyboards = ["U.S.", "Portuguese"]
         openApps = ["Calendar", "Finder", "Mail", "Music", "Notes", "Preview", "Safari", "Terminal"]

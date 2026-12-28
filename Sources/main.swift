@@ -36,6 +36,15 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
         let r = ImageRenderer(content: Glance(w: watcher) {}); r.scale = 2
         if let cg = r.cgImage { try? NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: dir + "/menu-bar.png")) }
+        let part = groups(watcher).filter { ["Your apps and files", "Your network", "IDs that point to this Mac"].contains($0.title) }
+        let l = ImageRenderer(content: VStack(alignment: .leading, spacing: 0) {
+            ForEach(part) { g in
+                Text(g.title).font(.system(size: 16, weight: .bold)).padding(.top, 20).padding(.bottom, 6)
+                Rectangle().fill(ink).frame(height: 1.5)
+                ForEach(g.facts) { FactRow(f: $0) }
+            }
+        }.padding(.horizontal, 28).padding(.bottom, 24).frame(width: 860).foregroundStyle(ink).environment(\.colorScheme, .light).background(dot)); l.scale = 2
+        if let cg = l.cgImage { try? NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: dir + "/list.png")) }
         try? Share.png(watcher)?.write(to: URL(fileURLWithPath: dir + "/share.png"))
         NSApp.terminate(nil)
     }

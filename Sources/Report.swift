@@ -4,12 +4,17 @@ import Cocoa
 
 enum Report {
     static var text: String {
+        let m = More.read()
         let checks: [(String, Bool)] = [
             ("full name", !Reads.fullName.isEmpty), ("serial number", !Reads.serial.isEmpty), ("open apps", !Reads.openApps.isEmpty),
             ("windows: app, size, place", !Reads.windows.isEmpty), ("keys pressed, count", Reads.count(.keyDown) > 0),
             ("time since last touch", Reads.secondsSinceTouched >= 0), ("clipboard counter", Reads.copies > 0),
             ("installed apps", !Reads.installedApps.isEmpty), ("sound device names", !Reads.soundDevices.isEmpty),
             ("hidden files in home folder", !Reads.readablePlaces.isEmpty), ("motion sensor, live", Motion.shared.hasMotion), ("lid angle", Motion.shared.lidAngle != nil),
+            ("all running programs", m.programs.count > 20), ("commands behind programs", m.commands > 0), ("connections of other apps", !m.connected.isEmpty || !m.listening.isEmpty),
+            ("network address", !m.addresses.isEmpty), ("router or name servers", !m.router.isEmpty || !m.dns.isEmpty), ("hardware ID", !m.hardwareID.isEmpty),
+            ("network card ID", !m.networkID.isEmpty), ("ID since restart", !m.bootID.isEmpty), ("processor", !m.chip.isEmpty), ("graphics chip", !m.graphics.isEmpty),
+            ("disk size", m.diskSize > 0), ("battery", m.charge != nil), ("system protection", m.protected != nil), ("time zone", !m.timeZone.isEmpty),
         ]
         let v = ProcessInfo.processInfo.operatingSystemVersion
         let app = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"

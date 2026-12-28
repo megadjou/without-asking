@@ -15,7 +15,7 @@ ok() { if [ "$2" = 0 ]; then echo "ok    $1"; else echo "FAIL  $1"; bad=1; fi; }
 
 r=$(mktemp); open -n -W "$app" --args --report "$r"
 grep -q '^permissions this app has:$' "$r"; ok "runs with no permissions" $?
-[ "$(grep -c '^yes' "$r")" -ge 8 ]; ok "still reads at least 8 of 12 things" $?
+[ "$(grep -c '^yes' "$r")" -ge 18 ]; ok "still reads at least 18 of 26 things" $?
 sed 's/^/      /' "$r"; rm -f "$r"
 
 "$bin" --no-intro >/dev/null 2>&1 & pid=$!

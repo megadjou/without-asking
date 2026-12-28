@@ -74,7 +74,7 @@ enum Reads {
             .map(programName)
     }
     /// Helpers inside an app get the app's name, as "Slack" for Slack.app/.../Slack Helper.
-    private static func programName(_ pid: pid_t) -> String {
+    static func programName(_ pid: pid_t) -> String {
         var b = [CChar](repeating: 0, count: 4096)
         if proc_pidpath(pid, &b, 4096) > 0 {
             let path = String(cString: b)
@@ -110,7 +110,7 @@ enum Reads {
     static func prop(_ s: io_service_t, _ k: String) -> Any? {
         IORegistryEntryCreateCFProperty(s, k as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue()
     }
-    private static func first(_ cls: String, _ key: String) -> Any? {
+    static func first(_ cls: String, _ key: String) -> Any? {
         let all = services(cls); defer { all.forEach { IOObjectRelease($0) } }
         return all.first.flatMap { prop($0, key) }
     }
